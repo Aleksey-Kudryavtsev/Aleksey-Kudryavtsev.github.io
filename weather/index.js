@@ -44,15 +44,23 @@ callWs = function () {
     .then(function(precipitationMeasurements) {
       // Observations for the last 24 hours, newest first: show them chronologically.
       // m.RR is the precipitation amount in mm for the 3-hour observation period.
-      let line = precipitationMeasurements
+      let precipitationElement = document.getElementById('precipitation');
+      let timeRow = document.createElement('tr');
+      let valueRow = document.createElement('tr');
+      precipitationMeasurements
         .slice()
         .reverse()
-        .map(function(m) {
+        .forEach(function(m) {
           let date = new Date(`${m.dateFormat}T${m.timeFormat}:00Z`);
-          return `${date.getHours()}:${formatMinutes(date.getMinutes())}:${Number(m.RR || 0)}`;
-        })
-        .join(' ');
-      document.getElementById('precipitation').innerText = line;
+          let timeCell = document.createElement('th');
+          timeCell.innerText = `${String(date.getHours()).padStart(2, '0')}:${formatMinutes(date.getMinutes())}`;
+          timeRow.appendChild(timeCell);
+          let valueCell = document.createElement('td');
+          valueCell.innerText = Number(m.RR || 0);
+          valueRow.appendChild(valueCell);
+        });
+      precipitationElement.appendChild(timeRow);
+      precipitationElement.appendChild(valueRow);
     })
     .then(
       function() {
