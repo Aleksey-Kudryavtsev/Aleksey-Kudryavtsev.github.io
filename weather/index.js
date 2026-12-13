@@ -10,6 +10,7 @@ callWs = function () {
   // The Endpoint URL
   let dataUrl = 'https://pogoda.by/api/v2/maps/meteo-10min';
   let radarUrl = 'https://pogoda.by/api/v2/radar/26850';
+  let precipitationUrl = 'https://pogoda.by/api/v2/meteo-observation/graph?station=26851';
   fetch(dataUrl, {referrerPolicy: 'no-referrer'})
     .then(function (response) {
       // Render the Response Status
@@ -32,6 +33,26 @@ callWs = function () {
           resultElement.appendChild(li);
         }
       }
+    })
+    .then(
+      function() {
+        return fetch(precipitationUrl, {referrerPolicy: 'no-referrer'}).then(function(response) {
+          return response.json();
+        });
+      }
+    )
+    .then(function(precipitationMeasurements) {
+      // Observations for the last 24 hours, newest first: show them chronologically.
+      // m.RR is the precipitation amount in mm for the 3-hour observation period.
+      let line = precipitationMeasurements
+        .slice()
+        .reverse()
+        .map(function(m) {
+          let date = new Date(`${m.dateFormat}T${m.timeFormat}:00Z`);
+          return `${date.getHours()}:${formatMinutes(date.getMinutes())}:${Number(m.RR || 0)}`;
+        })
+        .join(' ');
+      document.getElementById('precipitation').innerText = line;
     })
     .then(
       function() {

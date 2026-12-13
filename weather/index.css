@@ -1,6 +1,9 @@
 #result {
     font-size: 15px;
 }
+#precipitation {
+    font-size: 15px;
+}
 #radarImage {
     max-width: 100%;
 }
