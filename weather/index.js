@@ -44,23 +44,23 @@ callWs = function () {
     .then(function(precipitationMeasurements) {
       // Observations for the last 24 hours, newest first: show them chronologically.
       // m.RR is the precipitation amount in mm for the 3-hour observation period.
+      // One cell per observation: the time with its value right below it, so the
+      // row can wrap on narrow screens without breaking the time/value pairing.
       let precipitationElement = document.getElementById('precipitation');
-      let timeRow = document.createElement('tr');
-      let valueRow = document.createElement('tr');
       precipitationMeasurements
         .slice()
         .reverse()
         .forEach(function(m) {
           let date = new Date(`${m.dateFormat}T${m.timeFormat}:00Z`);
-          let timeCell = document.createElement('th');
-          timeCell.innerText = `${String(date.getHours()).padStart(2, '0')}:${formatMinutes(date.getMinutes())}`;
-          timeRow.appendChild(timeCell);
-          let valueCell = document.createElement('td');
-          valueCell.innerText = Number(m.RR || 0);
-          valueRow.appendChild(valueCell);
+          let cell = document.createElement('div');
+          let time = document.createElement('div');
+          time.innerText = `${String(date.getHours()).padStart(2, '0')}:${formatMinutes(date.getMinutes())}`;
+          let value = document.createElement('div');
+          value.innerText = Number(m.RR || 0);
+          cell.appendChild(time);
+          cell.appendChild(value);
+          precipitationElement.appendChild(cell);
         });
-      precipitationElement.appendChild(timeRow);
-      precipitationElement.appendChild(valueRow);
     })
     .then(
       function() {

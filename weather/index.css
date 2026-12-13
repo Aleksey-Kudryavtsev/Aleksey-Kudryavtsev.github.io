@@ -3,13 +3,13 @@
 }
 #precipitation {
     font-size: 15px;
-    border-collapse: collapse;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 16px;
+    max-width: 100%;
 }
-#precipitation th, #precipitation td {
-    padding-right: 12px;
+#precipitation > div {
     text-align: right;
-    font-weight: normal;
-    white-space: nowrap;
 }
 #radarImage {
     max-width: 100%;
